@@ -619,12 +619,14 @@
             .section-title { margin-bottom: 1.5rem; padding-bottom: 1rem; }
             .section-subtitle { margin-bottom: 1.5rem; font-size: 0.9rem; }
 
-            .hero-content { padding: 0 1.25rem; }
-            .hero-tagline { font-size: 0.75rem; margin-bottom: 1.25rem; letter-spacing: 0.12em; }
-            .hero-title { font-size: clamp(2rem, 9vw, 2.8rem); margin-bottom: 1rem; }
-            .hero-subtitle { font-size: 0.95rem; margin-bottom: 2rem; }
-            .hero-buttons { flex-direction: column; align-items: stretch; gap: 0.9rem; max-width: 320px; margin: 0 auto; }
-            .hero-buttons .cta-button { width: 100%; }
+            /* ヒーロー：スマホでは全画面ではなくPCと同じ横長バナーにする */
+            .hero { min-height: 0; aspect-ratio: 4 / 3; padding: 1.5rem 0; background-position: 60% center; }
+            .hero-content { padding: 0 1rem; }
+            .hero-tagline { font-size: 0.6rem; margin-bottom: 0.6rem; letter-spacing: 0.15em; }
+            .hero-title { font-size: clamp(1.35rem, 6.6vw, 2rem); margin-bottom: 0.6rem; white-space: nowrap; letter-spacing: 0; }
+            .hero-subtitle { font-size: 0.72rem; margin-bottom: 1.1rem; line-height: 1.7; }
+            .hero-buttons { gap: 0.6rem; flex-wrap: nowrap; }
+            .hero-buttons .cta-button { padding: 0.55rem 1.1rem; min-height: 40px; font-size: 0.78rem; }
 
             .cta-button { padding: 0.9rem 1.5rem; min-height: 48px; }
 
@@ -667,6 +669,7 @@
         @media (max-width: 375px) {
             section { padding: 3.5rem 1rem; }
             .sticky-cta-text { display: none; }
+            .hero { aspect-ratio: auto; min-height: 75vw; }
             .sticky-cta-buttons { width: 100%; }
             .sticky-cta-buttons .cta-button { width: 100%; }
         }
